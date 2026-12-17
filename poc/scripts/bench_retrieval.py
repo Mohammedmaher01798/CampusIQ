@@ -95,10 +95,11 @@ def evaluate(questions: list[dict]) -> dict:
         counts = conn.execute(
             "SELECT count(*) AS chunks, count(DISTINCT document_id) AS docs FROM chunks"
         ).fetchone()
-        docs = conn.execute("SELECT file, pages.page_count, pages.n FROM documents d "
-                            "JOIN (SELECT document_id, max(v.page_count) AS page_count, count(*) AS n "
-                            "FROM document_versions v GROUP BY document_id) pages ON pages.document_id = d.id "
-                            "ORDER BY d.file").fetchall()
+        docs = conn.execute(
+            "SELECT d.file, pv.page_count, (SELECT count(*) FROM chunks c WHERE c.document_id = d.id) AS n "
+            "FROM documents d JOIN (SELECT document_id, max(page_count) AS page_count "
+            "FROM document_versions GROUP BY document_id) pv ON pv.document_id = d.id ORDER BY d.file"
+        ).fetchall()
     return {
         "meta": C.meta(
             corpus={"chunks": counts["chunks"], "documents": counts["docs"],

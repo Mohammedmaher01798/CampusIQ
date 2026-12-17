@@ -32,6 +32,9 @@ def main() -> int:
     questions = C.load_questions()
     info = provider_info()
     client = TestClient(app)
+    # Warm-up (models, reranker, DB buffers, provider connection) - not recorded.
+    for _ in range(2):
+        client.post("/ask", json={"question": questions[0]["question"], "role": questions[0].get("role", "student")})
     items = []
     latencies, ttfts, walls = [], [], []
     for q in questions:

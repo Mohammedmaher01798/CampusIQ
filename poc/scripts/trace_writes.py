@@ -94,6 +94,9 @@ def guarded_parse(pdf_path: Path) -> dict:
 
 
 def tokens_from_student(student: dict) -> list[str]:
+    """Distinctive transcript strings to search for: the student ID and the full name.
+    (First names are not used: short words such as 'nour' occur inside ordinary words
+    like 'honour' in the handbooks.)"""
     tokens = []
     sid = (student or {}).get("id")
     name = (student or {}).get("name")
@@ -101,9 +104,6 @@ def tokens_from_student(student: dict) -> list[str]:
         tokens.append(str(sid))
     if name:
         tokens.append(str(name))
-        first = str(name).split()[0]
-        if len(first) >= 4:
-            tokens.append(first)
     return sorted(set(tokens))
 
 
@@ -126,7 +126,8 @@ def search_files(tokens: list[str]) -> list[dict]:
     """Look for transcript strings in repository files and logs (excluding data/ and results/)."""
     matches: list[dict] = []
     skip_dirs = {"data", "results", "__pycache__", ".venv", ".git", ".pytest_cache"}
-    exts = {".py", ".txt", ".log", ".md", ".json", ".jsonl", ".csv", ".yml", ".yaml", ".example", ".html", ".js", ".toml", ""}
+    # runtime artefacts only (logs, dumps, json/csv): code files define the synthetic fixture
+    exts = {".log", ".txt", ".json", ".jsonl", ".csv"}
     for root, dirs, files in os.walk(config.ROOT):
         dirs[:] = [d for d in dirs if d not in skip_dirs]
         for fname in files:
