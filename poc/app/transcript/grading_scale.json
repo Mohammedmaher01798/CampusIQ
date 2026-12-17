@@ -1,0 +1,30 @@
+{
+  "scale": "4.0000",
+  "grades": {
+    "A": 4.0,
+    "A-": 3.6667,
+    "B+": 3.3333,
+    "B": 3.0,
+    "B-": 2.6667,
+    "C+": 2.3333,
+    "C": 2.0,
+    "C-": 1.6667,
+    "F": 0.0
+  },
+  "excluded_from_gpa": ["P", "I", "IP", "W", "WP", "WF"],
+  "pass_grades": ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "P"],
+  "rules": {
+    "gpa_formula": "sum(quality points x credit hours) / sum(credit hours of counted courses)",
+    "repeat_max_grade": "latest grade or B+, whichever is less (max B+ for repeated courses)",
+    "repeat_for_improvement": "maximum 5 different courses, once each",
+    "failed_course_repeat": "up to three times; the F stays on the transcript",
+    "incomplete": "I must be resolved within one month; max 5 I grades; otherwise recorded as F",
+    "withdrawal": "W / WP / WF are excluded from the GPA",
+    "graduation_min_cgpa": 2.0
+  },
+  "sources": [
+    {"label": "Section 8.16.1 Table 6: Grading system (letter grades and quality points)", "file": "csai_2025_policies.pdf", "page": 31},
+    {"label": "Section 8.16.2 Table 7: Letter grades excluded from GPA calculation", "file": "csai_2025_policies.pdf", "page": 32},
+    {"label": "Section 8.18 Repeating Courses / 8.18.2 Failed Course Repeat Policy", "file": "csai_2025_policies.pdf", "page": 33}
+  ]
+}

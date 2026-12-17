@@ -1,0 +1,15 @@
+# local secrets
+.env
+
+# private data: handbook PDFs, manifest, consented transcript, generated synthetic files
+data/
+
+# caches / virtual envs
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# generated run outputs (may contain handbook passages; also reproducible)
+results/*
+!results/.gitkeep
