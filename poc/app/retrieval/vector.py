@@ -15,8 +15,7 @@ def vector_search(conn, kind: str, qvec, ctx: AccessContext, k: int = 40,
     sql = f"""
         SELECT {CHUNK_COLS},
                1 - (c.{col} <=> %(qv)s::vector) AS score,
-               1 - (c.embedding_bge <=> %(qv)s::vector) AS bge_sim,
-               1 - (c.embedding_minilm <=> %(qv)s::vector) AS minilm_sim
+               1 - (c.{col} <=> %(qv)s::vector) AS sim
         {FROM_JOIN}
         WHERE {where}
         ORDER BY c.{col} <=> %(qv)s::vector ASC, c.id ASC
