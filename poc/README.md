@@ -209,10 +209,11 @@ bad copy: exactly **1 mismatch flagged** (printed cumulative GPA 3.25 vs compute
 Under the Python audit hook: **0** write events, **0** log calls, **0** database matches and **0**
 file/log matches for the student ID/name.
 
-**Row 7 - timing (n = 30 labelled questions, after warm-up, CPU only):** hybrid retrieval before
-reranking p95 = **100 ms** (mean 74 ms) < 300 ms target; reranker alone mean 1.56 s (p95 1.97 s);
-exact vector search (query embedding + brute-force SQL) p95 = **82 ms** < 150 ms, so no HNSW index
-is needed at this corpus size.
+**Row 7 - timing (n = 30 labelled questions, after warm-up, CPU only; `retrieval_0bda6d1.json`):**
+hybrid retrieval before reranking p95 = **104 ms** (mean 76 ms) < 300 ms target; reranker alone
+mean 1.61 s (p95 2.17 s); exact vector search (query embedding + brute-force SQL) p95 = **92 ms**
+(mean 68 ms) < 150 ms, so no HNSW index is needed at this corpus size. Timings vary by a few
+percent between runs.
 
 **Rows 2, 4, 8 - pending the measured LLM run.** There is no OpenAI API key on the laptop yet, so
 `scripts/bench_answers.py` has only been run with `LLM_PROVIDER=stub` (a deterministic extractive
