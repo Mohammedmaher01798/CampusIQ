@@ -13,8 +13,9 @@ CampusIQ: The Intelligent Academic Advisor — Graduation Project 1, Zewail City
 ## Document status
 
 - Sections 1–5, 6.1, 7, 8 and 9 are complete and aligned with the final SRS (10 December 2026) and the Milestone 6 template.
-- Section 6.2 (PoC results), 6.3 (lessons learned) and 6.4 (supervisor demonstration sign-off) are still placeholders and must be completed after the supervisor demonstration.
-- The diagram source files (PlantUML) are not in this branch yet; the exported PNG figures are under `docs/design/figures/`.
+- Section 6.2 (PoC results) and 6.3 (lessons learned / design impact / next steps) are filled from the executed PoC run (branch `poc/feasibility-spike`, commit `0bda6d1`): Table 6.2 rows 1, 3, 5, 6 and 7 are met; rows 2 (citation review), 4 (abstention) and 8 (answer latency) are marked Pending because they require the hosted-LLM run (no OpenAI API key on the laptop yet) and the two-member citation review.
+- Section 6.4 (supervisor demonstration sign-off) is still a placeholder and must be completed after the supervisor demonstration.
+- The diagram source files (PlantUML) are not in this branch yet; the exported PNG figures are under `docs/design/figures/`. PoC code and its README live on `poc/feasibility-spike` under `poc/`.
 
 ## Figures
 
